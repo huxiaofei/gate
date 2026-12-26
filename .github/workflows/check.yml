@@ -5,8 +5,8 @@ name: VPN Gate Node Check
 # 单次检测约消耗 150~200 次请求（全天仅占 ~2%）；仓库连续 60 天无提交会自动暂停定时任务。
 
 on:
-  # schedule:
-  #   - cron: '0 */2 * * *'
+  schedule:
+    - cron: '0 */4 * * *'
   workflow_dispatch:
     inputs:
       max_nodes:
@@ -62,9 +62,9 @@ jobs:
         env:
           CHECK_WORKER: "https://${{ secrets.DOMAIN }}/check?sstp=vpn:vpn@"
           CHECK_TOKEN: ${{ secrets.CHECK_TOKEN }}
-          CHECK_CONCURRENCY: ${{ github.event.inputs.concurrency || '20' }}
+          CHECK_CONCURRENCY: ${{ github.event.inputs.concurrency || '5' }}
           CHECK_TIMEOUT: ${{ github.event.inputs.timeout || '25' }}
-          MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '150' }}
+          MAX_CHECK_NODES: ${{ github.event.inputs.max_nodes || '60' }}
           CHECK_RETRIES: '1'
           EDGE_PER_NODE: '3'
           MIN_SUCCESS_RATIO: '0'
