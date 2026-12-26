@@ -795,7 +795,7 @@ def _check_once(
     )
     url = worker_base + quote(f"{node.host}:{node.port}", safe="")
     try:
-        response = session.get(url, timeout=timeout)
+        response = session.get(url, timeout=timeout, headers={"Authorization": "Bearer " + os.environ.get("CHECK_TOKEN", "")}, allow_redirects=False)
         if response.status_code != 200:
             result["error"] = f"HTTP {response.status_code}"
             result["worker_error"] = True
